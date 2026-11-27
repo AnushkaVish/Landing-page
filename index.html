@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Pulse — Free Daily NIFTY, BANKNIFTY &amp; SENSEX Levels</title>
+<title>Free Daily NIFTY, BANKNIFTY &amp; SENSEX Levels</title>
 <meta name="description" content="Join our free Telegram channel for daily NIFTY, BANKNIFTY and SENSEX market levels and analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,12 +227,12 @@
     <div class="logo">
       <!-- Logo: put your image as logo.jpg in this folder; initials show if it's missing -->
       <div class="logo-inner">
-        <img src="logo.jpg" alt="Market Pulse logo" onerror="this.remove()">
-        <span>MP</span>
+        <img src="logo.jpg" alt="Channel logo" class="logo-img" onerror="this.remove()">
+        <span id="initials"></span>
       </div>
     </div>
 
-    <h1 class="brand">MARKET PULSE</h1>
+    <h1 class="brand"><span class="brand-name"></span></h1>
     <p class="tagline">🏆 Trusted Stock Market Community</p>
     <p class="rating"><span class="stars">★★★★★</span>4.9/5 from our members</p>
 
@@ -345,14 +345,14 @@
 
 <footer>
   <div class="wrap">
-    <div>🔥 Powered by <a class="tg-link" href="#" target="_blank" rel="noopener" style="color:var(--gold)">Market Pulse</a></div>
+    <div>🔥 Powered by <a class="tg-link" href="#" target="_blank" rel="noopener" style="color:var(--gold)"><span class="brand-name"></span></a></div>
     <nav>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
       <a href="disclaimer.html">Disclaimer</a>
       <a href="contact.html">Contact Us</a>
     </nav>
-    <div style="margin-top:12px;font-size:12px">© <span id="yr"></span> Market Pulse. All rights reserved.</div>
+    <div style="margin-top:12px;font-size:12px">© <span id="yr"></span> <span class="brand-name"></span>. All rights reserved.</div>
   </div>
 </footer>
 
@@ -362,9 +362,20 @@
 </div>
 
 <script>
-  /* ============ EDIT THIS: your Telegram invite link ============ */
-  const TELEGRAM_LINK = "";
+  /* =================== SIRF YAHAN EDIT KAREIN =================== */
+  const TELEGRAM_LINK = "";   // Telegram channel ka invite link, e.g. "https://t.me/+AbCd123"
+  const CHANNEL_NAME  = "";   // Telegram channel ka naam,        e.g. "Profit Kings"
   /* ============================================================== */
+
+  // Channel name -> heading, footer, logo initials, tab title
+  const NAME = CHANNEL_NAME.trim() || "Your Channel Name";
+  document.querySelectorAll('.brand-name').forEach(el => {
+    el.textContent = el.closest('.brand') ? NAME.toUpperCase() : NAME;
+  });
+  document.getElementById('initials').textContent =
+    NAME.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  document.title = NAME + " — " + document.title;
+  document.querySelector('.logo-img').alt = NAME + " logo";
 
   document.querySelectorAll('.tg-link').forEach(a => {
     if (TELEGRAM_LINK) a.href = TELEGRAM_LINK;
