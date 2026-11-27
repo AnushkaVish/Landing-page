@@ -363,10 +363,13 @@
 
 <script>
   /* ============ EDIT THIS: your Telegram invite link ============ */
-  const TELEGRAM_LINK = "https://t.me/your_channel_here";
+  const TELEGRAM_LINK = "";
   /* ============================================================== */
 
-  document.querySelectorAll('.tg-link').forEach(a => a.href = TELEGRAM_LINK);
+  document.querySelectorAll('.tg-link').forEach(a => {
+    if (TELEGRAM_LINK) a.href = TELEGRAM_LINK;
+    else { a.removeAttribute('target'); a.addEventListener('click', e => e.preventDefault()); }
+  });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Ticker (index names only, decorative)
